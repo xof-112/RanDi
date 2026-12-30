@@ -1,5 +1,7 @@
 # RanDi
 
+Deutsch | [English](README.en.md)
+
 *Random Distributor: one trigger to 2-8 busses – disting NT plug-in*
 
 RanDi steht für Random Distributor, ein Trigger-Verteiler für den Expert Sleepers disting NT: ein Trigger rein, verteilt auf 2 bis 8 Busse.
