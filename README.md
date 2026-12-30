@@ -1,107 +1,112 @@
 # RanDi
 
-Deutsch | [English](README.en.md)
+English | [Deutsch](README.de.md)
 
-*Random Distributor: one trigger to 2-8 busses – disting NT plug-in*
+![RanDi overview: one trigger in, up to eight out. Seven modes and the controls that shape the pattern.](docs/overview.png)
 
-RanDi steht für Random Distributor, ein Trigger-Verteiler für den Expert Sleepers disting NT: ein Trigger rein, verteilt auf 2 bis 8 Busse.
-Version 0.1.1, lädt auf dem disting NT, Test läuft noch. GPL-3.0.
+RanDi (short for Random Distributor) is a trigger distributor for the Expert Sleepers disting NT:
+one trigger in, spread over 2 to 8 busses.
+Version 0.1.1, loads on the disting NT, testing in progress. GPL-3.0.
 
-## Installieren
+## Install
 
-`plugins/randi.o` auf der SD-Karte des NT nach `programs/plug-ins/` kopieren, NT neu starten.
-Beim Hinzufügen fragt der NT nach **Outputs** (2 bis 8, Vorgabe 6).
+Copy `plugins/randi.o` to `programs/plug-ins/` on the NT's SD card and restart the NT.
+When you add the algorithm, the NT asks for the number of **Outputs** (2 to 8, default 6).
 
-## Einrichten
+## Setup
 
-RanDi funktioniert mit jedem Algorithmus, der Trigger von einem Bus annimmt, und über die
-Ausgangsbuchsen auch mit externen Modulen.
+RanDi works with any algorithm that takes triggers from a bus, and with external modules through the
+output jacks.
 
-1. RanDi in einen Slot **über** dem Algorithmus setzen, der die Trigger bekommt. Der NT rechnet die
-   Slots von oben nach unten.
-2. **Trigger input** auf den Eingang mit dem Trigger stellen (Vorgabe: Eingang 3).
-3. Jeden Output auf einen Bus legen. Vorgabe sind Aux 1, Aux 2 und so weiter; für externe Module die
-   Ausgangsbuchsen wählen. Belegt ein anderer Algorithmus diese Busse, freie nehmen.
-4. Im Ziel-Algorithmus dieselben Busse als Trigger-Eingänge einstellen.
-5. Unbenutzte Outputs mit **Weight 0 %** herausnehmen, sonst gehen Schläge ins Leere.
+1. Put RanDi in a slot **above** the algorithm that receives the triggers. The NT processes slots from
+   top to bottom.
+2. Set **Trigger input** to the input that carries your trigger (default: input 3).
+3. Give each output a bus. The defaults are Aux 1, Aux 2 and so on; for external modules, choose the
+   output jacks. If another algorithm uses these busses, pick free ones.
+4. In the receiving algorithm, set the same busses as trigger inputs.
+5. Take unused outputs out with **Weight 0 %**, or some hits will go nowhere.
 
-Mehr oder weniger Outputs: am sichersten RanDi entfernen und mit der neuen Anzahl hinzufügen. Danach
-Slot-Position und Routing neu einstellen.
+To change the number of outputs, the safest way is to remove RanDi and add it again with the new
+number. Then set its slot position and routing again.
 
-## Parameter
+## Parameters
 
 ### Distribute
 
-| Parameter | Bereich | Wirkung |
+| Parameter | Range | What it does |
 |---|---|---|
-| Mode | siehe unten | Verfahren |
-| Repeat | 0-100 % | Chance, dass dasselbe Pad noch einmal kommt |
-| Random | 0-100 % | Chance auf einen Sprung zu einem zufälligen Pad; geordnete Verfahren laufen von dort weiter |
-| Max in a row | 1-16 | So oft darf ein Pad durch Repeat höchstens hintereinander kommen |
-| Density | 0-100 % | Chance, dass ein Trigger überhaupt durchkommt |
-| Double | 0-100 % | Chance, dass ein zweites Pad gleichzeitig schlägt |
+| Mode | see below | How pads are chosen |
+| Repeat | 0-100 % | Chance that the same pad plays again |
+| Random | 0-100 % | Chance of a jump to a random pad; ordered modes carry on from there |
+| Max in a row | 1-16 | The most times Repeat may play one pad in a row |
+| Density | 0-100 % | Chance that a trigger gets through at all |
+| Double | 0-100 % | Chance that a second pad plays at the same time |
 
-| Mode | Reihenfolge |
+| Mode | Order |
 |---|---|
-| Forward | Round Robin: 1 2 3 4 5 6 1 ... |
+| Forward | Round robin: 1 2 3 4 5 6 1 ... |
 | Reverse | 6 5 4 3 2 1 6 ... |
 | Ping-pong | 1 2 3 4 5 6 5 4 ... |
-| Shuffle | Jede Runde neu gemischt, jedes Pad einmal pro Runde (Vorgabe) |
-| Walk | Zufällig ein Pad nach links oder rechts |
-| Random | Frei gewürfelt nach Weights |
-| Loop | Gewürfelte Folge, die sich wiederholt |
+| Shuffle | Reshuffled every round, each pad once per round (default) |
+| Walk | One pad to the left or right, at random |
+| Random | Free choice, following Weights |
+| Loop | A random sequence that repeats |
 
-Steht Repeat auf 0, kommt außer im Loop nie zweimal dasselbe Pad hintereinander.
+With Repeat at 0, no pad plays twice in a row, except in Loop mode or when only one pad is enabled.
 
 ### Loop
 
-Loop length: 1 bis 32 Trigger. Bei Random 0 % bleibt die Folge fest; darüber schreibt sie sich
-Schritt für Schritt um. New loop von Off auf On würfelt eine neue Folge. Kurze Loops enthalten nicht
-zwingend jedes Pad. Die Folge wird im Preset gespeichert.
+Loop length is 1 to 32 triggers. With Random at 0 % the sequence stays as it is; above that, it
+rewrites itself step by step. Switching New loop from Off to On makes a new sequence. Short loops
+don't necessarily include every pad. The sequence is saved in the preset.
 
 ### Weights
 
-Gewicht je Pad für Random, Loop und die Zufallssprünge. **0 % nimmt das Pad in jedem Verfahren heraus.**
+Each pad's weight for Random, Loop and random jumps. **0 % takes the pad out in every mode.**
 
 ### Gates
 
-Gate length 1-200 ms, 0 = so lang wie der Eingangstrigger. Level 1,5-10 V. Level vary senkt den Pegel
-pro Schlag zufällig ab, nie unter 1,5 V.
+Gate length is 1 to 200 ms; 0 follows the length of the input trigger. Level is 1.5 to 10 V.
+Level vary randomly lowers the level of each hit, never below 1.5 V.
 
 ### Routing
 
-Trigger input, Reset input (Folge beginnt von vorn, z. B. am Taktanfang), je Output Bus und Add/Replace.
+Trigger input, Reset input (restarts the sequence, for example at the start of a bar), and a bus and
+Add/Replace mode for each output.
 
 ## Display
 
-Oben die Pads (gedimmt = Weight 0), unten die letzten 32 Trigger, eine Zeile pro Pad.
+The pads are at the top (dimmed = weight 0), the last 32 triggers below, one row per pad.
 
-## Beispiel: Drums mit D-9000
+## Example: a wooden percussion set on D-9000
 
-[D-9000](https://github.com/Radio32/D-9000-NT) ist ein Drum-Plug-in mit acht Stimmen. Hier liegen Bassdrum und
-Snare auf Eingang 1 und 2, und RanDi verteilt den Trigger von Eingang 3 auf die übrigen sechs Drums.
+[D-9000](https://github.com/Radio32/D-9000-NT) is a drum plug-in with eight voices. Here the bass drum and the
+closed and open hi-hat keep their own triggers. The other five voices, snare included, hold a wooden
+percussion set, and RanDi plays all of it from one
+trigger on input 2.
 
-1. RanDi mit 6 Outputs in einen Slot **über** D-9000 setzen.
-2. Trigger input steht schon auf Eingang 3, die Outputs auf Aux 1 bis 6. Nichts zu ändern.
-3. In D-9000 den Trigger input (TRIG IN: ROUTE-Bank, Shift + Poti rechts) umstellen:
+1. Add RanDi with **5 outputs** in a slot **above** D-9000.
+2. Set RanDi's Trigger input to **input 2**. Its outputs are already on Aux 1 to 5.
+3. In D-9000, set the Trigger input of the five percussion voices (TRIG IN: ROUTE bank, Shift +
+   right pot). Bass drum and hi-hats stay on their defaults:
 
-| D-9000-Drum | Trigger input | von RanDi |
+| D-9000 voice | Trigger input | Played by |
 |---|---|---|
-| BD | Eingang 1 | - |
-| SNR | Eingang 2 | - |
-| CHH | Aux 1 | Output 1 |
-| OHH | Aux 2 | Output 2 |
-| CLP | Aux 3 | Output 3 |
-| P1 | Aux 4 | Output 4 |
-| P2 | Aux 5 | Output 5 |
-| CYM | Aux 6 | Output 6 |
+| BD | Input 1 (default) | its own trigger |
+| CHH | Input 3 (default) | its own trigger |
+| OHH | Input 4 (default) | its own trigger |
+| SNR | Aux 1 | RanDi output 1 |
+| CLP | Aux 2 | RanDi output 2 |
+| P1 | Aux 3 | RanDi output 3 |
+| P2 | Aux 4 | RanDi output 4 |
+| CYM | Aux 5 | RanDi output 5 |
 
-4. Bei CHH und OHH **Choke auf Off** stellen. Ab Werk liegen beide in Gruppe A und schneiden sich
-   gegenseitig ab, das stört bei Percussion-Sounds.
-5. Samples laden: Drum wählen, Encoder R drücken, Sound aussuchen.
-6. Für wechselnde Anschlagstärke: in D-9000 CV velocity auf **Gate V**, in RanDi Level vary aufdrehen.
+4. Load a wooden sound on each of the five voices: select the voice, push encoder R, pick a sound.
+   The samples used here come from MusicRadar's SampleRadar:
+   [213 free wooden percussion samples](https://www.musicradar.com/music-tech/samples/sampleradar-213-free-wooden-percussion-samples).
+5. For varying hit strength, set CV velocity in D-9000 to **Gate V** and turn up Level vary in RanDi.
 
-## Bauen
+## Build
 
-`make NT_API_PATH=/pfad/zu/distingNT_API` mit `arm-none-eabi-c++`.
-Benutzt die disting NT API von Expert Sleepers (MIT, siehe API-LICENSE.txt).
+`make NT_API_PATH=/path/to/distingNT_API` with `arm-none-eabi-c++`.
+Uses the disting NT API by Expert Sleepers (MIT, see API-LICENSE.txt).

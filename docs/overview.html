@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Source of overview.png. Render at 1200 px wide, 2x scale, with Inter and JetBrains Mono installed.
+     The display data was recorded from randi.cpp's own draw() in a host simulation. -->
+<html lang="en"><meta charset="utf-8"><title>RanDi overview</title><style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;padding:58px 72px 54px;color:#f5f2ef;background:linear-gradient(155deg,#182c44,#101c2a 45%,#0a0d16);font-family:Inter,sans-serif;position:relative}
+.mono,h2{font:600 21px "JetBrains Mono",monospace;color:#86c5ff;letter-spacing:.02em}
+.top{display:flex;justify-content:space-between;align-items:baseline}.top span+span{font-size:17px;font-weight:400;color:#93a1b2}
+.rule{height:1px;background:#3f5a78;position:relative;margin:20px 0}.rule:before{content:"";position:absolute;top:-1px;width:77px;height:3px;background:#86c5ff}
+h1{font-size:122px;line-height:1.05;letter-spacing:-.03em;margin-left:-6px}
+.tag{font-size:40px;font-weight:700;letter-spacing:-.015em;margin-top:8px}.sub{font-size:25px;color:#cbd0d6;margin:10px 0 26px}
+.fan{position:absolute;right:72px;top:128px;width:262px}.fan path{fill:none;stroke:#4a6a8c;stroke-width:1.5}.fan circle{fill:#142233;stroke:#5f86ad;stroke-width:1.5}.fan .on{fill:#86c5ff;stroke:#86c5ff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+canvas{width:100%;display:block;border:1px solid #3f5a78;border-top:3px solid #86c5ff;background:#000;padding:3px;image-rendering:pixelated}
+section{margin-top:34px}section+section{padding-left:20px}
+h2{margin-bottom:24px}h3{font-size:24px;line-height:30px}p{font-size:22px;line-height:30px;color:#cbd0d6}section p{margin-bottom:12px}
+.end{font-size:36px;font-weight:700;color:#86c5ff;margin:28px 0 8px}
+</style><body>
+<div class="top"><span class="mono">DISTING NT&nbsp; / &nbsp;EURORACK PLUGIN</span><span class="mono">NT PLUGIN API 13</span></div><div class="rule"></div>
+<svg class="fan" viewBox="-20 0 260 210"><circle class="on" cx="-8" cy="105" r="7"/><path d="M0 105 C90 105 110 20 215 20"/><circle cx="222" cy="20" r="7" /><path d="M0 105 C90 105 110 54 215 54"/><circle cx="222" cy="54" r="7" /><path d="M0 105 C90 105 110 88 215 88"/><circle cx="222" cy="88" r="7" /><path d="M0 105 C90 105 110 122 215 122"/><circle cx="222" cy="122" r="7" class="on"/><path d="M0 105 C90 105 110 156 215 156"/><circle cx="222" cy="156" r="7" /><path d="M0 105 C90 105 110 190 215 190"/><circle cx="222" cy="190" r="7" /></svg><h1>RanDi</h1><div class="tag">One trigger in. Up to eight out.</div><p class="sub">Random Distributor: ordered, shuffled, random or looped.</p>
+<div class="cols"><canvas id="a" width="1024" height="256"></canvas><canvas id="b" width="1024" height="256"></canvas></div>
+<div class="cols"><section><h2>7 MODES</h2><h3>Forward</h3><p>Round robin, first pad to last.</p><h3>Reverse</h3><p>Round robin, last pad to first.</p><h3>Ping-pong</h3><p>Up and back down again.</p><h3>Shuffle</h3><p>A new order every round, each pad once.</p><h3>Walk</h3><p>One pad left or right, at random.</p><h3>Random</h3><p>Free choice, steered by weights.</p><h3>Loop</h3><p>A random sequence that repeats.</p></section><section><h2>SHAPE THE PATTERN</h2><h3>Repeat</h3><p>Let the same pad play again.</p><h3>Max in a row</h3><p>Cap how often it may repeat.</p><h3>Random</h3><p>Throw jumps into any order.</p><h3>Density</h3><p>Let some triggers drop out.</p><h3>Double</h3><p>Hit a second pad at the same time.</p><h3>Weights</h3><p>Favour a pad, or take it out.</p><h3>Level vary</h3><p>Give every hit its own strength.</p></section></div>
+<div class="rule"></div><div class="end">Play a whole percussion set.</div><p>One trigger does it: place RanDi above any algorithm that takes triggers, or patch the output jacks.</p>
+<script>
+const G={R:'1e11111e141211',a:'00000e010f110f',n:'00001619111111',D:'1c12111111121c',i:'04000c0404040e',M:'111b1515111111',o:'00000e1111110e',d:'01010d1311110f',e:'00000e111f100e',S:'0f10100e01011e',h:'10101619111111',u:'0000111111130d',f:'0609081c080808',l:'0c04040404040e',P:'1e11111e101010',g:'000f11110f010e',p:'00001e111e1010','-':'0000001f000000',
+1:'040c040404040e',2:'0e11010204081f',3:'1f02040201110e',4:'02060a121f0202',5:'1f101e0101110e',6:'0608101e11110e'};
+const col=c=>{const k=c/15;return`rgb(0,${Math.round(255*k)},${Math.round(255*k)})`};
+function show(id,mode,ops){const g=document.getElementById(id).getContext('2d');g.scale(4,4);
+const r=(x0,y0,x1,y1,c)=>{g.fillStyle=col(c);g.fillRect(x0,y0,x1-x0+1,y1-y0+1)};
+const t=(x,y,s,c,mid)=>{if(mid)x-=Math.floor(s.length*6/2)-1;for(const ch of s){for(let j=0;j<7;j++){const b=parseInt(G[ch].substr(j*2,2),16);for(let i=0;i<5;i++)if(b>>4-i&1)r(x+i,y-7+j,x+i,y-7+j,c)}x+=6}};
+[[0,68,'RanDi'],[76,96,'Mode'],[180,75,mode]].forEach(([x,w,s])=>{r(x,3,x+w,13,4);t(x+3,12,s,15)});
+for(const o of ops){if(o[0]=='t')t(o[1],o[2],o[3],o[4],1);else{const[k,x0,y0,x1,y1,c]=o;if(k=='r')r(x0,y0,x1,y1,c);else{r(x0,y0,x1,y0,c);r(x0,y1,x1,y1,c);r(x0,y0,x0,y1,c);r(x1,y0,x1,y1,c)}}}}
+show('a','Shuffle',[["b",1,22,39,40,6],["t",20,35,"1",15],["b",43,22,81,40,6],["t",62,35,"2",15],["b",85,22,123,40,6],["t",104,35,"3",15],["r",127,22,165,40,15],["t",146,35,"4",0],["b",169,22,207,40,6],["t",188,35,"5",15],["b",211,22,249,40,6],["t",230,35,"6",15],["r",1,48,6,49,4],["r",9,56,14,57,4],["r",17,52,22,53,4],["r",25,54,30,55,5],["r",33,46,38,47,5],["r",41,50,46,51,5],["r",49,46,54,47,6],["r",57,56,62,57,6],["r",65,54,70,55,6],["r",73,52,78,53,7],["r",81,50,86,51,7],["r",89,48,94,49,7],["r",97,56,102,57,8],["r",105,52,110,53,8],["r",113,46,118,47,8],["r",121,48,126,49,9],["r",129,54,134,55,9],["r",137,50,142,51,9],["r",145,56,150,57,10],["r",153,54,158,55,10],["r",161,52,166,53,10],["r",169,48,174,49,11],["r",177,46,182,47,11],["r",185,50,190,51,11],["r",193,46,198,47,12],["r",201,54,206,55,12],["r",209,52,214,53,12],["r",217,48,222,49,13],["r",225,56,230,57,13],["r",233,50,238,51,13],["r",241,46,246,47,14],["r",249,52,254,53,14]]);
+show('b','Ping-pong',[["b",1,22,39,40,6],["t",20,35,"1",15],["r",43,22,81,40,15],["t",62,35,"2",0],["b",85,22,123,40,6],["t",104,35,"3",15],["b",127,22,165,40,6],["t",146,35,"4",15],["b",169,22,207,40,6],["t",188,35,"5",15],["b",211,22,249,40,6],["t",230,35,"6",15],["r",1,46,6,47,4],["r",9,48,14,49,4],["r",17,50,22,51,4],["r",25,52,30,53,5],["r",33,54,38,55,5],["r",41,56,46,57,5],["r",49,54,54,55,6],["r",57,52,62,53,6],["r",65,50,70,51,6],["r",73,48,78,49,7],["r",81,46,86,47,7],["r",89,48,94,49,7],["r",97,50,102,51,8],["r",105,52,110,53,8],["r",113,54,118,55,8],["r",121,56,126,57,9],["r",129,54,134,55,9],["r",137,52,142,53,9],["r",145,50,150,51,10],["r",153,48,158,49,10],["r",161,46,166,47,10],["r",169,48,174,49,11],["r",177,50,182,51,11],["r",185,52,190,53,11],["r",193,54,198,55,12],["r",201,56,206,57,12],["r",209,54,214,55,12],["r",217,52,222,53,13],["r",225,50,230,51,13],["r",233,48,238,49,13],["r",241,46,246,47,14],["r",249,48,254,49,14]]);
+</script></body></html>
