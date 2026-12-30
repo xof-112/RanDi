@@ -9,6 +9,8 @@
 RanDi steht für Random Distributor, ein Trigger-Verteiler für den Expert Sleepers disting NT: ein Trigger rein, verteilt auf 2 bis 8 Busse.
 Version 0.1.1, lädt auf dem disting NT, Test läuft noch. GPL-3.0.
 
+**Mit KI gebaut:** Code, Anleitung und Flyer sind mit [Claude](https://claude.com) von Anthropic entstanden.
+
 ## Installieren
 
 `plugins/randi.o` auf der SD-Karte des NT nach `programs/plug-ins/` kopieren, NT neu starten.

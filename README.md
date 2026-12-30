@@ -8,6 +8,8 @@ RanDi (short for Random Distributor) is a trigger distributor for the Expert Sle
 one trigger in, spread over 2 to 8 busses.
 Version 0.1.1, loads on the disting NT, testing in progress. GPL-3.0.
 
+**Built with AI:** the code, documentation and flyer were made with [Claude](https://claude.com) by Anthropic.
+
 ## Install
 
 Copy `plugins/randi.o` to `programs/plug-ins/` on the NT's SD card and restart the NT.
