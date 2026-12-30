@@ -5,38 +5,28 @@ Deutsch | [English](README.en.md)
 *Random Distributor: one trigger to 2-8 busses – disting NT plug-in*
 
 RanDi steht für Random Distributor, ein Trigger-Verteiler für den Expert Sleepers disting NT: ein Trigger rein, verteilt auf 2 bis 8 Busse.
-Version 0.1.1, noch nicht am Gerät getestet. GPL-3.0.
+Version 0.1.1, lädt auf dem disting NT, Test läuft noch. GPL-3.0.
 
 ## Installieren
 
 `plugins/randi.o` auf der SD-Karte des NT nach `programs/plug-ins/` kopieren, NT neu starten.
 Beim Hinzufügen fragt der NT nach **Outputs** (2 bis 8, Vorgabe 6).
 
-## Mit D-9000: 3 Trigger, 8 Drums
+## Einrichten
 
-Annahme: BD-Trigger auf Eingang 1, Snare auf 2, der zu verteilende Trigger auf 3.
+RanDi funktioniert mit jedem Algorithmus, der Trigger von einem Bus annimmt, und über die
+Ausgangsbuchsen auch mit externen Modulen.
 
-1. RanDi mit 6 Outputs in einen Slot **über** D-9000 setzen.
-2. Trigger input steht schon auf Eingang 3, die Outputs auf Aux 1 bis 6. Nichts zu ändern.
-3. In D-9000 den Trigger input (TRIG IN: ROUTE-Bank, Shift + Poti rechts) umstellen:
+1. RanDi in einen Slot **über** dem Algorithmus setzen, der die Trigger bekommt. Der NT rechnet die
+   Slots von oben nach unten.
+2. **Trigger input** auf den Eingang mit dem Trigger stellen (Vorgabe: Eingang 3).
+3. Jeden Output auf einen Bus legen. Vorgabe sind Aux 1, Aux 2 und so weiter; für externe Module die
+   Ausgangsbuchsen wählen. Belegt ein anderer Algorithmus diese Busse, freie nehmen.
+4. Im Ziel-Algorithmus dieselben Busse als Trigger-Eingänge einstellen.
+5. Unbenutzte Outputs mit **Weight 0 %** herausnehmen, sonst gehen Schläge ins Leere.
 
-| D-9000-Drum | Trigger input | von RanDi |
-|---|---|---|
-| BD | Eingang 1 | - |
-| SNR | Eingang 2 | - |
-| CHH | Aux 1 | Output 1 |
-| OHH | Aux 2 | Output 2 |
-| CLP | Aux 3 | Output 3 |
-| P1 | Aux 4 | Output 4 |
-| P2 | Aux 5 | Output 5 |
-| CYM | Aux 6 | Output 6 |
-
-4. Bei CHH und OHH **Choke auf Off** stellen. Ab Werk liegen beide in Gruppe A und schneiden sich
-   gegenseitig ab, das stört bei Holz-Sounds.
-5. Holz-Samples laden: Drum wählen, Encoder R drücken, Sound aussuchen.
-6. Für wechselnde Anschlagstärke: in D-9000 CV velocity auf **Gate V**, in RanDi Level vary aufdrehen.
-
-Belegt ein anderer Algorithmus Aux 1 bis 6, in RanDi und D-9000 dieselben freien Busse wählen.
+Mehr oder weniger Outputs: am sichersten RanDi entfernen und mit der neuen Anzahl hinzufügen. Danach
+Slot-Position und Routing neu einstellen.
 
 ## Parameter
 
@@ -85,6 +75,31 @@ Trigger input, Reset input (Folge beginnt von vorn, z. B. am Taktanfang), je Out
 ## Display
 
 Oben die Pads (gedimmt = Weight 0), unten die letzten 32 Trigger, eine Zeile pro Pad.
+
+## Beispiel: Drums mit D-9000
+
+[D-9000](https://github.com/Radio32/D-9000-NT) ist ein Drum-Plug-in mit acht Stimmen. Hier liegen Bassdrum und
+Snare auf Eingang 1 und 2, und RanDi verteilt den Trigger von Eingang 3 auf die übrigen sechs Drums.
+
+1. RanDi mit 6 Outputs in einen Slot **über** D-9000 setzen.
+2. Trigger input steht schon auf Eingang 3, die Outputs auf Aux 1 bis 6. Nichts zu ändern.
+3. In D-9000 den Trigger input (TRIG IN: ROUTE-Bank, Shift + Poti rechts) umstellen:
+
+| D-9000-Drum | Trigger input | von RanDi |
+|---|---|---|
+| BD | Eingang 1 | - |
+| SNR | Eingang 2 | - |
+| CHH | Aux 1 | Output 1 |
+| OHH | Aux 2 | Output 2 |
+| CLP | Aux 3 | Output 3 |
+| P1 | Aux 4 | Output 4 |
+| P2 | Aux 5 | Output 5 |
+| CYM | Aux 6 | Output 6 |
+
+4. Bei CHH und OHH **Choke auf Off** stellen. Ab Werk liegen beide in Gruppe A und schneiden sich
+   gegenseitig ab, das stört bei Percussion-Sounds.
+5. Samples laden: Drum wählen, Encoder R drücken, Sound aussuchen.
+6. Für wechselnde Anschlagstärke: in D-9000 CV velocity auf **Gate V**, in RanDi Level vary aufdrehen.
 
 ## Bauen
 

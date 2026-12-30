@@ -4,39 +4,28 @@
 
 RanDi (short for Random Distributor) is a trigger distributor for the Expert Sleepers disting NT:
 one trigger in, spread over 2 to 8 busses.
-Version 0.1.1, not yet tested on hardware. GPL-3.0.
+Version 0.1.1, loads on the disting NT, testing in progress. GPL-3.0.
 
 ## Install
 
 Copy `plugins/randi.o` to `programs/plug-ins/` on the NT's SD card and restart the NT.
 When you add the algorithm, the NT asks for the number of **Outputs** (2 to 8, default 6).
 
-## With D-9000: 3 triggers, 8 drums
+## Setup
 
-This example assumes the bass drum trigger on input 1, the snare on input 2, and the trigger to be
-distributed on input 3.
+RanDi works with any algorithm that takes triggers from a bus, and with external modules through the
+output jacks.
 
-1. Add RanDi with 6 outputs in a slot **above** D-9000.
-2. RanDi's Trigger input defaults to input 3 and its outputs to Aux 1 to 6, so nothing needs changing.
-3. In D-9000, set each drum's Trigger input (TRIG IN: ROUTE bank, Shift + right pot):
+1. Put RanDi in a slot **above** the algorithm that receives the triggers. The NT processes slots from
+   top to bottom.
+2. Set **Trigger input** to the input that carries your trigger (default: input 3).
+3. Give each output a bus. The defaults are Aux 1, Aux 2 and so on; for external modules, choose the
+   output jacks. If another algorithm uses these busses, pick free ones.
+4. In the receiving algorithm, set the same busses as trigger inputs.
+5. Take unused outputs out with **Weight 0 %**, or some hits will go nowhere.
 
-| D-9000 drum | Trigger input | From RanDi |
-|---|---|---|
-| BD | Input 1 | - |
-| SNR | Input 2 | - |
-| CHH | Aux 1 | Output 1 |
-| OHH | Aux 2 | Output 2 |
-| CLP | Aux 3 | Output 3 |
-| P1 | Aux 4 | Output 4 |
-| P2 | Aux 5 | Output 5 |
-| CYM | Aux 6 | Output 6 |
-
-4. Set **Choke to Off** on CHH and OHH. By default both are in group A and cut each other off, which
-   you don't want with percussion sounds.
-5. Load your samples: select a drum, push encoder R, pick a sound.
-6. For varying hit strength, set CV velocity in D-9000 to **Gate V** and turn up Level vary in RanDi.
-
-If another algorithm already uses Aux 1 to 6, pick other free busses, the same ones in RanDi and D-9000.
+To change the number of outputs, the safest way is to remove RanDi and add it again with the new
+number. Then set its slot position and routing again.
 
 ## Parameters
 
@@ -86,6 +75,31 @@ Add/Replace mode for each output.
 ## Display
 
 The pads are at the top (dimmed = weight 0), the last 32 triggers below, one row per pad.
+
+## Example: drums with D-9000
+
+[D-9000](https://github.com/Radio32/D-9000-NT) is a drum plug-in with eight voices. Here the bass drum and snare
+are on inputs 1 and 2, and RanDi spreads the trigger on input 3 over the other six drums.
+
+1. Add RanDi with 6 outputs in a slot **above** D-9000.
+2. RanDi's Trigger input defaults to input 3 and its outputs to Aux 1 to 6, so nothing needs changing.
+3. In D-9000, set each drum's Trigger input (TRIG IN: ROUTE bank, Shift + right pot):
+
+| D-9000 drum | Trigger input | From RanDi |
+|---|---|---|
+| BD | Input 1 | - |
+| SNR | Input 2 | - |
+| CHH | Aux 1 | Output 1 |
+| OHH | Aux 2 | Output 2 |
+| CLP | Aux 3 | Output 3 |
+| P1 | Aux 4 | Output 4 |
+| P2 | Aux 5 | Output 5 |
+| CYM | Aux 6 | Output 6 |
+
+4. Set **Choke to Off** on CHH and OHH. By default both are in group A and cut each other off, which
+   you don't want with percussion sounds.
+5. Load your samples: select a drum, push encoder R, pick a sound.
+6. For varying hit strength, set CV velocity in D-9000 to **Gate V** and turn up Level vary in RanDi.
 
 ## Build
 
