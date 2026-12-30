@@ -1,2 +1,90 @@
 # RanDi
-Random Distributor: one trigger to 2-8 busses - Disting NT plugin 
+
+*Random Distributor: one trigger to 2-8 busses – disting NT plug-in*
+
+RanDi steht für Random Distributor, ein Trigger-Verteiler für den Expert Sleepers disting NT: ein Trigger rein, verteilt auf 2 bis 8 Busse.
+Version 0.1.1, noch nicht am Gerät getestet. GPL-3.0.
+
+## Installieren
+
+`plugins/randi.o` auf der SD-Karte des NT nach `programs/plug-ins/` kopieren, NT neu starten.
+Beim Hinzufügen fragt der NT nach **Outputs** (2 bis 8, Vorgabe 6).
+
+## Mit D-9000: 3 Trigger, 8 Drums
+
+Annahme: BD-Trigger auf Eingang 1, Snare auf 2, der zu verteilende Trigger auf 3.
+
+1. RanDi mit 6 Outputs in einen Slot **über** D-9000 setzen.
+2. Trigger input steht schon auf Eingang 3, die Outputs auf Aux 1 bis 6. Nichts zu ändern.
+3. In D-9000 den Trigger input (TRIG IN: ROUTE-Bank, Shift + Poti rechts) umstellen:
+
+| D-9000-Drum | Trigger input | von RanDi |
+|---|---|---|
+| BD | Eingang 1 | - |
+| SNR | Eingang 2 | - |
+| CHH | Aux 1 | Output 1 |
+| OHH | Aux 2 | Output 2 |
+| CLP | Aux 3 | Output 3 |
+| P1 | Aux 4 | Output 4 |
+| P2 | Aux 5 | Output 5 |
+| CYM | Aux 6 | Output 6 |
+
+4. Bei CHH und OHH **Choke auf Off** stellen. Ab Werk liegen beide in Gruppe A und schneiden sich
+   gegenseitig ab, das stört bei Holz-Sounds.
+5. Holz-Samples laden: Drum wählen, Encoder R drücken, Sound aussuchen.
+6. Für wechselnde Anschlagstärke: in D-9000 CV velocity auf **Gate V**, in RanDi Level vary aufdrehen.
+
+Belegt ein anderer Algorithmus Aux 1 bis 6, in RanDi und D-9000 dieselben freien Busse wählen.
+
+## Parameter
+
+### Distribute
+
+| Parameter | Bereich | Wirkung |
+|---|---|---|
+| Mode | siehe unten | Verfahren |
+| Repeat | 0-100 % | Chance, dass dasselbe Pad noch einmal kommt |
+| Random | 0-100 % | Chance auf einen Sprung zu einem zufälligen Pad; geordnete Verfahren laufen von dort weiter |
+| Max in a row | 1-16 | So oft darf ein Pad durch Repeat höchstens hintereinander kommen |
+| Density | 0-100 % | Chance, dass ein Trigger überhaupt durchkommt |
+| Double | 0-100 % | Chance, dass ein zweites Pad gleichzeitig schlägt |
+
+| Mode | Reihenfolge |
+|---|---|
+| Forward | Round Robin: 1 2 3 4 5 6 1 ... |
+| Reverse | 6 5 4 3 2 1 6 ... |
+| Ping-pong | 1 2 3 4 5 6 5 4 ... |
+| Shuffle | Jede Runde neu gemischt, jedes Pad einmal pro Runde (Vorgabe) |
+| Walk | Zufällig ein Pad nach links oder rechts |
+| Random | Frei gewürfelt nach Weights |
+| Loop | Gewürfelte Folge, die sich wiederholt |
+
+Steht Repeat auf 0, kommt außer im Loop nie zweimal dasselbe Pad hintereinander.
+
+### Loop
+
+Loop length: 1 bis 32 Trigger. Bei Random 0 % bleibt die Folge fest; darüber schreibt sie sich
+Schritt für Schritt um. New loop von Off auf On würfelt eine neue Folge. Kurze Loops enthalten nicht
+zwingend jedes Pad. Die Folge wird im Preset gespeichert.
+
+### Weights
+
+Gewicht je Pad für Random, Loop und die Zufallssprünge. **0 % nimmt das Pad in jedem Verfahren heraus.**
+
+### Gates
+
+Gate length 1-200 ms, 0 = so lang wie der Eingangstrigger. Level 1,5-10 V. Level vary senkt den Pegel
+pro Schlag zufällig ab, nie unter 1,5 V.
+
+### Routing
+
+Trigger input, Reset input (Folge beginnt von vorn, z. B. am Taktanfang), je Output Bus und Add/Replace.
+
+## Display
+
+Oben die Pads (gedimmt = Weight 0), unten die letzten 32 Trigger, eine Zeile pro Pad.
+
+## Bauen
+
+`make NT_API_PATH=/pfad/zu/distingNT_API` mit `arm-none-eabi-c++`.
+Benutzt die disting NT API von Expert Sleepers (MIT, siehe API-LICENSE.txt).
