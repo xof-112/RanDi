@@ -84,8 +84,10 @@ Oben die Pads (gedimmt = Weight 0), unten die letzten 32 Trigger, eine Zeile pro
 
 [D-9000](https://github.com/Radio32/D-9000-NT) ist ein Drum-Plug-in mit acht Stimmen. Hier behalten Bassdrum,
 Closed und Open Hi-Hat ihre eigenen Trigger. Auf den anderen fünf Stimmen, auch der Snare, liegt ein
-Wooden Percussion Set, und RanDi spielt es komplett
-mit einem einzigen Trigger an Eingang 2.
+Wooden Percussion Set, und RanDi spielt es komplett mit einem einzigen Trigger an Eingang 2.
+
+Mit verwandten Sounds wie diesen wirkt RanDi ein bisschen wie ein Multisample: Derselbe Trigger
+trifft von Schlag zu Schlag ein anderes Sample, Wiederholungen klingen dadurch weniger mechanisch.
 
 1. RanDi mit **5 Outputs** in einen Slot **über** D-9000 setzen.
 2. In RanDi den Trigger input auf **Eingang 2** stellen. Die Outputs liegen schon auf Aux 1 bis 5.
